@@ -1,0 +1,71 @@
+/* [project]/app/App.css [app-client] (css) */
+body.light-mode {
+  --background-color: #a21890;
+  --color-h1-main: #036fbd;
+  --color-h1-main-shadow: #002641;
+  --color-h1-hover: #cb9bfa;
+  --color-h1-hover-shadow: #250521;
+  --color-button-main: #1db954;
+  --color-button-main-shadow: #000;
+  --color-button-hover: #cb9bfa;
+  --color-button-hover-shadow: #250521;
+}
+
+body.dark-mode {
+  --background-color: #010130;
+  --color-h1-main: #b66cff;
+  --color-h1-main-shadow: #350254;
+  --color-h1-hover: #842677;
+  --color-h1-hover-shadow: #250521;
+  --color-button-main: #1db954;
+  --color-button-main-shadow: #000;
+  --color-button-hover: #842677;
+  --color-button-hover-shadow: #250521;
+}
+
+body {
+  background-color: var(--background-color);
+  text-align: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: Segoe UI, sans-serif;
+}
+
+h1 {
+  color: var(--color-h1-main);
+  text-shadow: 5px 5px var(--color-h1-main-shadow);
+  cursor: default;
+  margin-top: 1.5em;
+  font-size: 4em;
+}
+
+h1:hover {
+  color: var(--color-h1-hover);
+  text-shadow: 5px 5px var(--color-h1-hover-shadow);
+}
+
+button {
+  background-color: #fff;
+  background-color: var(--color-button-main);
+  box-shadow: 6px 6px 2px var(--color-button-main-shadow);
+  cursor: pointer;
+  border-style: none;
+  border-radius: 5px;
+  padding: 1.2em;
+  font-family: Segoe UI, sans-serif;
+  font-size: 1em;
+  font-style: italic;
+}
+
+button:hover {
+  background-color: var(--color-button-hover);
+  box-shadow: 6px 6px 2px var(--color-button-hover-shadow);
+}
+
+ol {
+  margin: 3em;
+  padding: 3em;
+}
+
+/*# sourceMappingURL=app_App_css_1igg3k2-ikub5._.single.css.map*/

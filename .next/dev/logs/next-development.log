@@ -1,0 +1,59 @@
+{"timestamp":"00:00:00.227","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:03:27.762","source":"Server","level":"WARN","message":"⚠ Blocked cross-origin request to Next.js dev resource /_next/hmr from \"127.0.0.1\".\nCross-origin access to Next.js dev resources is blocked by default for safety.\n\nTo allow this host in development, add it to \"allowedDevOrigins\" in next.config.js and restart the dev server:\n\n// next.config.js\nmodule.exports = {\n  allowedDevOrigins: ['127.0.0.1'],\n}\n\nRead more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins"}
+{"timestamp":"00:03:32.052","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:38.166","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:40.173","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:50.019","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:50.510","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:54.855","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:56.839","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:05:05.128","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 65"}
+{"timestamp":"00:05:05.472","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 66"}
+{"timestamp":"00:05:05.817","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 67"}
+{"timestamp":"00:05:06.206","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 68"}
+{"timestamp":"00:05:06.524","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 69"}
+{"timestamp":"00:05:06.812","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 70"}
+{"timestamp":"00:05:07.354","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 71"}
+{"timestamp":"00:05:07.663","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 72"}
+{"timestamp":"00:05:08.034","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 73"}
+{"timestamp":"00:05:08.395","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 74"}
+{"timestamp":"00:05:08.676","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 75"}
+{"timestamp":"00:05:08.876","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 76"}
+{"timestamp":"00:05:09.296","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 77"}
+{"timestamp":"00:05:09.637","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 78"}
+{"timestamp":"00:05:09.930","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 79"}
+{"timestamp":"00:05:10.312","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 80"}
+{"timestamp":"00:05:10.658","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 81"}
+{"timestamp":"00:05:10.905","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 82"}
+{"timestamp":"00:05:11.300","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 83"}
+{"timestamp":"00:05:11.563","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 84"}
+{"timestamp":"00:05:11.896","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 85"}
+{"timestamp":"00:05:12.083","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 86"}
+{"timestamp":"00:05:12.467","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 87"}
+{"timestamp":"00:05:12.814","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 88"}
+{"timestamp":"00:05:13.072","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 78"}
+{"timestamp":"00:05:13.338","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 89"}
+{"timestamp":"00:05:13.590","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 90"}
+{"timestamp":"00:05:13.897","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 81"}
+{"timestamp":"00:05:14.080","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 91"}
+{"timestamp":"00:05:14.385","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 92"}
+{"timestamp":"00:05:14.579","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 93"}
+{"timestamp":"00:05:14.910","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 94"}
+{"timestamp":"00:05:15.153","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 78"}
+{"timestamp":"00:05:15.409","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 84"}
+{"timestamp":"00:05:15.670","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 94"}
+{"timestamp":"00:05:15.961","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 95"}
+{"timestamp":"00:05:16.197","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 95"}
+{"timestamp":"00:05:16.483","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 96"}
+{"timestamp":"00:05:16.752","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 96"}
+{"timestamp":"00:05:16.975","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 96"}
+{"timestamp":"00:05:17.167","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 97"}
+{"timestamp":"00:05:17.445","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 98"}
+{"timestamp":"00:05:17.683","source":"Server","level":"LOG","message":"Artist found. Returning existing artist ID: 87"}
+{"timestamp":"00:05:17.875","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 99"}
+{"timestamp":"00:05:18.131","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 100"}
+{"timestamp":"00:05:18.329","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 101"}
+{"timestamp":"00:05:18.596","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 102"}
+{"timestamp":"00:05:18.863","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 103"}
+{"timestamp":"00:05:19.104","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 104"}
+{"timestamp":"00:05:19.328","source":"Server","level":"LOG","message":"Artist not found. Added new artist with ID: 105"}
