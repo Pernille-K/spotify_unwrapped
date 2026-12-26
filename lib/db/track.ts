@@ -60,10 +60,10 @@ export const getAllTracks = async () => {
 // Gives the top songs based on play count, limited to the specified number of songs
 export const getTopSongs = async (limit = 15) => {
   const query = `
-    SELECT name, COUNT(*)::int AS play_count
-    JOIN artist ON track.fk_artist = artist.id
+   SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
     FROM track
-    GROUP BY spotify_id, name
+    JOIN artist ON track.fk_artist = artist.id
+    GROUP BY track.spotify_id, track.name, artist.name
     ORDER BY play_count DESC
     LIMIT $1;
   `;
