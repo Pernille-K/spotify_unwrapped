@@ -25,6 +25,6 @@ exports.up = async function(knex) {
 exports.down = async function(knex) {
   await knex.schema.dropTableIfExists("play");
   await knex.schema.alterTable("track", (table) => {
-    table.timestamp("played_at").notNullable();
+    table.timestamp("played_at").notNullable().defaultTo(knex.fn.now());
   });
 };

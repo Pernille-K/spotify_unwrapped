@@ -13,7 +13,6 @@ export async function up(knex) {
         .references("id")
         .inTable("genre")
         .onDelete("CASCADE")
-        .notNullable();
       table
         .integer("fk_artist")
         .references("id")

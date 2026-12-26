@@ -35,12 +35,18 @@ export async function GET(req: NextRequest) {
     // Redirect back to your dashboard or tracks route (must be absolute URL in Next.js)
     return NextResponse.redirect(new URL("/", req.url));
   } catch (error) {
+    console.error("Spotify callback error:", error);
+
     if (error instanceof AxiosError) {
       return NextResponse.json(
         { error: error.response?.data || "Failed to authenticate" },
         { status: 500 }
       );
     }
-    return NextResponse.json({ error: "An unknown error occurred" }, { status: 500 });
+
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "An unknown error occurred" },
+      { status: 500 }
+    );
   }
 }
