@@ -3,6 +3,14 @@ import { addArtist } from "./artist";
 import { addGenresFromSpotify } from "./genre";
 import { pool } from "./index";
 
+  export const trackExists = async (trackId: string, playedAt: string) => {
+  const result = await pool.query(
+  `SELECT id FROM track WHERE spotify_id = $1 AND played_at = $2 LIMIT 1`,
+    [trackId, playedAt]
+  );
+  return result.rows.length > 0;
+  };
+
 export const addTrack = async (
   name: string,
   genres: string[],
@@ -12,12 +20,8 @@ export const addTrack = async (
   trackLength: number,
   playedAt: string
 ) => {
-  // Skip if this exact play was already synced earlier
-  const existing = await pool.query(
-    `SELECT id FROM track WHERE spotify_id = $1 AND played_at = $2 LIMIT 1`,
-    [trackId, playedAt]
-  );
-  if (existing.rows.length > 0) return;
+
+  if (await trackExists(trackId, playedAt)) return; // Skip if this exact play of song was already synced earlier
 
   const artistId = await addArtist(artistSpotifyId, artistName);
   const genreIds = genres.length > 0 ? await addGenresFromSpotify(genres) : [];
@@ -39,9 +43,7 @@ export const addTrack = async (
 };
 
 export const getAllTracks = async () => {
-  const client = await pool.connect();
-  try {
-    const result = await client.query(
+    const result = await pool.query(
       `SELECT track.id, track.name, genre.name AS genre_name, artist.name as artist_name, track.played_at, track.spotify_id, track.track_length
        FROM track 
        JOIN artist ON track.fk_artist = artist.id 
@@ -49,25 +51,5 @@ export const getAllTracks = async () => {
        ORDER BY track.played_at DESC`
     );
     return result.rows;
-  } catch (error) {
-    console.error("Error fetching tracks from database", error);
-    throw error;
-  } finally {
-    client.release();
-  }
-};
 
-// Gives the top songs based on play count, limited to the specified number of songs
-export const getTopSongs = async (limit = 15) => {
-  const query = `
-   SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
-    FROM track
-    JOIN artist ON track.fk_artist = artist.id
-    GROUP BY track.spotify_id, track.name, artist.name
-    ORDER BY play_count DESC
-    LIMIT $1;
-  `;
-
-  const result = await pool.query(query, [limit]);
-  return result.rows;
 };

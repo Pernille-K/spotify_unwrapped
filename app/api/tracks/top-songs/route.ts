@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getTopSongs } from "@/lib/db/track";
+import { getTopSongs } from "@/lib/db/analyze";
 
 // Uses getTopSongs from db/track.ts to fetch the most played (top) songs and return them as a JSON response
 export async function GET() {

@@ -1,4 +1,4 @@
-import { addTrack } from "../db/track";
+import { addTrack, trackExists } from "../db/track";
 import { fetchArtistGenres, fetchRecentlyPlayedTracks } from "./spotify";
 
 const fetchAndSaveRecentlyPlayedTracks = async (accessToken: string) => {
@@ -6,12 +6,16 @@ const fetchAndSaveRecentlyPlayedTracks = async (accessToken: string) => {
 
   for (const item of tracks) {
     try {
+       const trackId = item.track.id;
+      const playedAt = item.played_at; // Spotify's exact timestamp
+      if (!trackId || !playedAt) continue; // Skip if essential data is missing
+      if (await trackExists(trackId, playedAt)) continue; // Skip if this exact play of song was already synced earlier
+
       const name = item.track.name;
       const artistName = item.track.artists[0]?.name;
       const artistId = item.track.artists[0]?.id;
       const trackLength = item.track.duration_ms;
-      const trackId = item.track.id;
-      const playedAt = item.played_at; // Spotify's exact timestamp
+     
 
       const genres = artistId
         ? await fetchArtistGenres(accessToken, artistId)
