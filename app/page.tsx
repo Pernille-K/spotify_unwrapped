@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { Suspense } from "react";
 import TopSongs from "@/components/TopSongs";
 import { fetchTokensFromDb } from "@/lib/db/tokens";
