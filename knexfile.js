@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-dotenv.config();
+dotenv.config({ path: ".env.local" });
 
 /**
  * @type { Object.<string, import("knex").Knex.Config> }
@@ -49,6 +49,7 @@ export const production = {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false },
   },
   pool: {
@@ -56,6 +57,7 @@ export const production = {
     max: 10,
   },
   migrations: {
+    directory: "./migrations",
     tableName: "knex_migrations",
   },
 };

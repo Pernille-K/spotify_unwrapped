@@ -31,21 +31,3 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 export default pool;
-
-// export const connectToDatabase = async () => {
-//   const client = new Client({
-//     connectionString: process.env.DATABASE_URL,
-//     ssl: {
-//       rejectUnauthorized: false,
-//     },
-//   });
-
-//   try {
-//     await client.connect();
-//     console.log("Successfully connected to the database");
-//     return client;
-//   } catch (err) {
-//     console.error("Failed to connect to the database", err);
-//     throw err;
-//   }
-// };
