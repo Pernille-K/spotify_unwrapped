@@ -1,6 +1,6 @@
-import { addArtist } from "./artist";
-import { addGenresFromSpotify } from "./genre";
-import { pool } from "./index";
+import { addArtist } from './artist'
+import { addGenresFromSpotify } from './genre'
+import { pool } from './index'
 
 export const trackExists = async (trackId: string, playedAt: string) => {
   const result = await pool.query(
@@ -10,9 +10,9 @@ export const trackExists = async (trackId: string, playedAt: string) => {
      WHERE track.spotify_id = $1 AND play.played_at = $2
      LIMIT 1`,
     [trackId, playedAt]
-  );
-  return result.rows.length > 0;
-};
+  )
+  return result.rows.length > 0
+}
 
 export const addTrack = async (
   name: string,
@@ -23,27 +23,26 @@ export const addTrack = async (
   trackLength: number,
   playedAt: string
 ) => {
-  if (await trackExists(trackId, playedAt)) return; // Skip if this exact play of song was already synced earlier
+  if (await trackExists(trackId, playedAt)) return // Skip if this exact play of song was already synced earlier
 
-  const existingTrack = await pool.query(
-    `SELECT id FROM track WHERE spotify_id = $1 LIMIT 1`,
-    [trackId]
-  );
+  const existingTrack = await pool.query(`SELECT id FROM track WHERE spotify_id = $1 LIMIT 1`, [
+    trackId,
+  ])
 
-  let dbTrackId: number;
+  let dbTrackId: number
 
   if (existingTrack.rows.length > 0) {
-    dbTrackId = existingTrack.rows[0].id;
+    dbTrackId = existingTrack.rows[0].id
   } else {
-    const artistId = await addArtist(artistSpotifyId, artistName);
-    const genreIds = genres.length > 0 ? await addGenresFromSpotify(genres) : [];
-    const genreId = genreIds.length > 0 ? genreIds[0] : null;
+    const artistId = await addArtist(artistSpotifyId, artistName)
+    const genreIds = genres.length > 0 ? await addGenresFromSpotify(genres) : []
+    const genreId = genreIds.length > 0 ? genreIds[0] : null
 
     const insertTrackQuery = `
       INSERT INTO track (name, fk_genre, fk_artist, spotify_id, track_length)
       VALUES ($1, $2, $3, $4, $5)
       RETURNING id;
-    `;
+    `
 
     const trackResult = await pool.query(insertTrackQuery, [
       name,
@@ -51,16 +50,13 @@ export const addTrack = async (
       artistId,
       trackId,
       trackLength,
-    ]);
+    ])
 
-    dbTrackId = trackResult.rows[0].id;
+    dbTrackId = trackResult.rows[0].id
   }
 
-  await pool.query(
-    `INSERT INTO play (played_at, fk_track) VALUES ($1, $2);`,
-    [playedAt, dbTrackId]
-  );
-};
+  await pool.query(`INSERT INTO play (played_at, fk_track) VALUES ($1, $2);`, [playedAt, dbTrackId])
+}
 
 export const getAllTracks = async () => {
   const result = await pool.query(
@@ -70,6 +66,6 @@ export const getAllTracks = async () => {
      JOIN artist ON track.fk_artist = artist.id
      LEFT JOIN genre ON track.fk_genre = genre.id
      ORDER BY play.played_at DESC`
-  );
-  return result.rows;
-};
+  )
+  return result.rows
+}

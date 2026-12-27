@@ -6,7 +6,9 @@
     "lint": "next lint",
     "migrate:make": "knex migrate:make",
     "migrate": "knex migrate:latest",
-    "migrate:rollback": "knex migrate:rollback"
+    "migrate:rollback": "knex migrate:rollback",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -22,6 +24,7 @@
     "knex": "^3.3.0",
     "next": "^16.5.3",
     "pg": "^8.23.1",
+    "prettier": "^3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

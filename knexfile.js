@@ -1,11 +1,11 @@
-import dotenv from "dotenv";
-dotenv.config({ path: ".env.local" });
+import dotenv from 'dotenv'
+dotenv.config({ path: '.env.local' })
 
 /**
  * @type { Object.<string, import("knex").Knex.Config> }
  */
 export const development = {
-  client: "pg",
+  client: 'pg',
   connection: {
     host: process.env.DB_HOST,
     port: 5432,
@@ -15,15 +15,15 @@ export const development = {
     ssl: { rejectUnauthorized: false },
   },
   migrations: {
-    directory: "./migrations",
+    directory: './migrations',
   },
   seeds: {
-    directory: "./seeds",
+    directory: './seeds',
   },
-};
+}
 
 export const staging = {
-  client: "pg",
+  client: 'pg',
   connection: {
     host: process.env.DB_HOST,
     port: 5432,
@@ -37,12 +37,12 @@ export const staging = {
     max: 10,
   },
   migrations: {
-    tableName: "knex_migrations",
+    tableName: 'knex_migrations',
   },
-};
+}
 
 export const production = {
-  client: "pg",
+  client: 'pg',
   connection: {
     host: process.env.DB_HOST,
     port: 5432,
@@ -57,7 +57,7 @@ export const production = {
     max: 10,
   },
   migrations: {
-    directory: "./migrations",
-    tableName: "knex_migrations",
+    directory: './migrations',
+    tableName: 'knex_migrations',
   },
-};
+}

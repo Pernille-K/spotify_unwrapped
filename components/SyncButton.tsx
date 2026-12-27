@@ -1,32 +1,32 @@
-"use client";
+'use client'
 
-import axios from "axios";
-import { useState } from "react";
+import axios from 'axios'
+import { useState } from 'react'
 
 export default function SyncButton({ onSynced }: { onSynced?: () => void }) {
-  const [syncing, setSyncing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleSync = async () => {
-    setSyncing(true);
-    setError(null);
+    setSyncing(true)
+    setError(null)
     try {
-      await axios.get("/api/tracks/recently-played");
-      onSynced?.(); // tell dashboard to reload data
+      await axios.get('/api/tracks/recently-played')
+      onSynced?.() // tell dashboard to reload data
     } catch (err) {
-      console.error(err);
-      setError("Failed to sync with Spotify");
+      console.error(err)
+      setError('Failed to sync with Spotify')
     } finally {
-      setSyncing(false);
+      setSyncing(false)
     }
-  };
+  }
 
   return (
     <div>
       <button onClick={handleSync} disabled={syncing}>
-        {syncing ? "Syncing..." : "Refresh from Spotify"}
+        {syncing ? 'Syncing...' : 'Refresh from Spotify'}
       </button>
       {error && <p>{error}</p>}
     </div>
-  );
+  )
 }

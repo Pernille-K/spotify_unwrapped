@@ -1,16 +1,16 @@
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic'
 
-import { Suspense } from "react";
-import TopSongs from "@/components/TopSongs";
-import { fetchTokensFromDb } from "@/lib/db/tokens";
+import { Suspense } from 'react'
+import TopSongs from '@/components/TopSongs'
+import { fetchTokensFromDb } from '@/lib/db/tokens'
 
 async function DashboardContent() {
-  let isLoggedIn = false;
+  let isLoggedIn = false
   try {
-    const tokens = await fetchTokensFromDb(process.env.SPOTIFY_CLIENT_ID!);
-    isLoggedIn = Boolean(tokens?.refresh_token);
+    const tokens = await fetchTokensFromDb(process.env.SPOTIFY_CLIENT_ID!)
+    isLoggedIn = Boolean(tokens?.refresh_token)
   } catch {
-    isLoggedIn = false;
+    isLoggedIn = false
   }
 
   if (!isLoggedIn) {
@@ -18,7 +18,7 @@ async function DashboardContent() {
       <a href="/auth/login">
         <button>Logg inn med Spotify</button>
       </a>
-    );
+    )
   }
 
   return (
@@ -27,7 +27,7 @@ async function DashboardContent() {
       <TopSongs />
       <a href="/auth/login">Reconnect Spotify</a>
     </>
-  );
+  )
 }
 
 export default function HomePage() {
@@ -38,5 +38,5 @@ export default function HomePage() {
         <DashboardContent />
       </Suspense>
     </main>
-  );
+  )
 }

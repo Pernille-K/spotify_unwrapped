@@ -1,10 +1,10 @@
-import {pool} from "./index";
+import { pool } from './index'
 
 //Top songs = most played
 
 // Top songs all-time
 export const getTopSongs = async (limit = 15) => {
-  const result = await pool.query( 
+  const result = await pool.query(
     `
    SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
     FROM track
@@ -13,15 +13,15 @@ export const getTopSongs = async (limit = 15) => {
     ORDER BY play_count DESC
     LIMIT $1;
   `,
-  [limit]
-  );
-  return result.rows;
-};
+    [limit]
+  )
+  return result.rows
+}
 
 // Top 15 tracks for a given month and year
 export const topTracksMonth = async (month: number, year: number) => {
-    const result = await pool.query(
-`
+  const result = await pool.query(
+    `
     SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
     FROM track
     JOIN artist ON track.fk_artist = artist.id
@@ -32,15 +32,14 @@ export const topTracksMonth = async (month: number, year: number) => {
     LIMIT 15;
     `,
     [month, year]
-  );
-  return result.rows;
-};
+  )
+  return result.rows
+}
 
 // Top 15 artists for a given month and year
 export const topArtistsMonth = async (month: number, year: number) => {
-
-    const result = await pool.query(
-      `
+  const result = await pool.query(
+    `
       SELECT artist.name, COUNT(*)::int AS play_count
       FROM track
       JOIN artist ON track.fk_artist = artist.id
@@ -50,16 +49,15 @@ export const topArtistsMonth = async (month: number, year: number) => {
       ORDER BY play_count DESC
       LIMIT 15;
       `,
-      [month, year]
-    );
-    return result.rows;
-  
-};
+    [month, year]
+  )
+  return result.rows
+}
 
 // Top 15 genres for a given month and year
 export const topGenres = async (month: number, year: number) => {
-    const result = await pool.query(
-      `
+  const result = await pool.query(
+    `
       SELECT genre.name, COUNT(*)::int AS play_count
       FROM track
       JOIN genre ON track.fk_genre = genre.id
@@ -69,8 +67,7 @@ export const topGenres = async (month: number, year: number) => {
       ORDER BY play_count DESC
       LIMIT 5;
       `,
-      [year]
-    );
-    return result.rows;
-
-};
+    [year]
+  )
+  return result.rows
+}
