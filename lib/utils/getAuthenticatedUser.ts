@@ -39,8 +39,6 @@ export async function getAuthenticatedUser(): Promise<string | null> {
     const payload = verify(token)
 if (!payload) return null;
 
-
-
 const [userId, expiresAt] = payload.split('.');
 if (Date.now() > Number(expiresAt)) return null; // Token has expired
 return userId;

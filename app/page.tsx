@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic'
 import TopSongs from '@/components/TopSongs'
 import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
 import { LoginButton } from '@/components/LoginButton'
+import { LogoutButton } from '@/components/LogoutButton'
 
 export default async function DashboardContent() {
 
@@ -20,6 +21,7 @@ if (!userId) {
   return (
     <main>
       <TopSongs />
+      <LogoutButton />
     </main>
   )
 }
