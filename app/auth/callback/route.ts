@@ -1,10 +1,12 @@
 import axios, { AxiosError } from 'axios'
 import { NextRequest, NextResponse } from 'next/server'
 import { saveTokensToDb } from '@/lib/db/tokens'
+import { createSessionToken, SESSION_COOKIE_NAME } from '@/lib/utils/getAuthenticatedUser'
 
 const CLIENT_ID = process.env.SPOTIFY_CLIENT_ID!
 const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET!
 const REDIRECT_URI = process.env.SPOTIFY_REDIRECT_URI!
+const ALLOWED_SPOTIFY_USER_ID = process.env.ALLOWED_SPOTIFY_USER_ID!
 
 // This route handles the callback from Spotify after the user authorizes the application
 export async function GET(req: NextRequest) {
@@ -30,11 +32,33 @@ export async function GET(req: NextRequest) {
     const { access_token, refresh_token, expires_in } = response.data
     const expiresAt = Date.now() + expires_in * 1000
 
+    // Ask spotify who just logged in and get their spotify user id
+    const profileRes = await axios.get('https://api.spotify.com/v1/me', {
+      headers: { Authorization: `Bearer ${access_token}` },
+    })
+
+    const spotifyUserId:string = profileRes.data.id
+
+    // Make sure who logged in is you
+    if (spotifyUserId !== process.env.ALLOWED_SPOTIFY_USER_ID) {
+      return NextResponse.json({ error: 'Unauthorized: not the owner' }, { status: 403 })
+    }
+
+    // Only save tokens once we know its you
     await saveTokensToDb(CLIENT_ID, access_token, refresh_token, expiresAt)
 
-    // Redirect back to your dashboard or tracks route (must be absolute URL in Next.js)
-    return NextResponse.redirect(new URL('/', req.url))
-  } catch (error) {
+    // Create the redirect and attach the cookie
+const res = NextResponse.redirect(new URL('/', req.url))
+res.cookies.set(SESSION_COOKIE_NAME, createSessionToken(spotifyUserId), {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  path: '/',
+  maxAge: 60 * 60 * 24 * 7, // 7 days
+})
+
+return res
+    } catch (error) {
     console.error('Spotify callback error:', error)
 
     if (error instanceof AxiosError) {
