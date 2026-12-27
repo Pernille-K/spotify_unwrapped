@@ -1,13 +1,19 @@
 import { fetchTokensFromDb, saveTokensToDb } from "@/lib/db/tokens";
 import refreshAccessToken from "@/lib/utils/refreshAccessToken";
 
+import dotenv from "dotenv";
+dotenv.config({ path: ".env.local" });
+
 export async function getValidAccessToken() {
   const userId = process.env.SPOTIFY_CLIENT_ID;
   if (!userId) {
     throw new Error("SPOTIFY_CLIENT_ID is missing");
   }
 
-  let { access_token, refresh_token, expires_at } = await fetchTokensFromDb(userId);
+const { access_token: initialAccessToken, refresh_token, expires_at } =
+  await fetchTokensFromDb(userId);
+
+let access_token = initialAccessToken;
 
   if (!refresh_token) {
     throw new Error("MISSING_REFRESH_TOKEN");
