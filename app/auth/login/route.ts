@@ -6,7 +6,7 @@ export async function GET() {
   const redirectUri = process.env.SPOTIFY_REDIRECT_URI!
   const scopes = ['user-top-read', 'user-read-recently-played'].join('%20')
 
-  const authUrl = `https://accounts.spotify.com/authorize?client_id=${clientId}&response_type=code&redirect_uri=${redirectUri}&scope=${scopes}`
+  const authUrl = `https://accounts.spotify.com/authorize?client_id=${clientId}&response_type=code&redirect_uri=${redirectUri}&scope=${scopes}&show_dialog=true`
 
   return NextResponse.redirect(authUrl)
 }

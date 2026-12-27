@@ -12,9 +12,13 @@ const secretKey = process.env.SESSION_SECRET || "default-secret-key";
     return `${value}.${signature}`;
 }
 
-export function verify(signedValue: string): string | null {  
-   const [value, signature] = signedValue.split('.');
-   if (!value || !signature) return null;
+export function verify(signedValue: string): string | null {
+      const dotIndex = signedValue.lastIndexOf('.');
+  if (dotIndex === -1) return null;
+
+const value = signedValue.slice(0, dotIndex);
+  const signature = signedValue.slice(dotIndex + 1);
+     if (!value || !signature) return null;
    
     const expectedSignature = sign(value);
     const receivedBuf = Buffer.from(signedValue);
