@@ -1,3 +1,6 @@
 {
-  "conventionalCommits.scopes": ["repo"]
+  "conventionalCommits.scopes": [
+    "repo",
+    "auth"
+  ]
 }

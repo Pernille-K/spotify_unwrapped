@@ -1,42 +1,28 @@
 export const dynamic = 'force-dynamic'
 
-import { Suspense } from 'react'
 import TopSongs from '@/components/TopSongs'
-import { fetchTokensFromDb } from '@/lib/db/tokens'
+import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
+import { LoginButton } from '@/components/LoginButton'
+import { LogoutButton } from '@/components/LogoutButton'
 
-async function DashboardContent() {
-  let isLoggedIn = false
-  try {
-    const tokens = await fetchTokensFromDb(process.env.SPOTIFY_CLIENT_ID!)
-    isLoggedIn = Boolean(tokens?.refresh_token)
-  } catch {
-    isLoggedIn = false
-  }
+export default async function DashboardContent() {
 
-  if (!isLoggedIn) {
-    return (
-      <a href="/auth/login">
-        <button>Logg inn med Spotify</button>
-      </a>
-    )
-  }
+  const userId = await getAuthenticatedUser()
 
+// Not logged in? Only show login button
+if (!userId) {
   return (
-    <>
-      <p>Du er allerede logget inn!</p>
+<main>
+<LoginButton />
+</main>
+  ) }
+
+  // Logged in? Render existing Spotify data page
+  return (
+    <main>
       <TopSongs />
-      <a href="/auth/login">Reconnect Spotify</a>
-    </>
-  )
-}
-
-export default function HomePage() {
-  return (
-    <main className="App">
-      <h1>Spotify Unwrapped</h1>
-      <Suspense fallback={<p>Loading...</p>}>
-        <DashboardContent />
-      </Suspense>
+      <LogoutButton />
     </main>
   )
 }
+
