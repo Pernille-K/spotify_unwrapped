@@ -7,7 +7,7 @@ export function up(knex) {
     if (!exists) {
       return knex.schema.createTable("user_tokens", (table) => {
         table.increments("id").primary();
-        table.string("user_id").notNullable();
+        table.string("user_id").unique().notNullable();
         table.text("access_token").notNullable();
         table.text("refresh_token").notNullable();
         table.bigint("expires_at").notNullable();
