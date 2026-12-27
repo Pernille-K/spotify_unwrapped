@@ -1,59 +1,59 @@
-"use client";
+'use client'
 
-import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import axios from 'axios'
+import { useCallback, useEffect, useState } from 'react'
 
 type Song = {
-  name: string;
-  play_count: number;
-};
+  name: string
+  play_count: number
+}
 
 export default function TopSongs() {
-  const [songs, setSongs] = useState<Song[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSyncing, setIsSyncing] = useState(false);
+  const [songs, setSongs] = useState<Song[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [isSyncing, setIsSyncing] = useState(false)
 
   const fetchTopSongs = useCallback(async () => {
     try {
-      const response = await axios.get("/api/tracks/top-songs");
-      setSongs(response.data);
+      const response = await axios.get('/api/tracks/top-songs')
+      setSongs(response.data)
     } catch (error) {
-      console.error("Failed to fetch top songs:", error);
+      console.error('Failed to fetch top songs:', error)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  }, []);
+  }, [])
 
   const handleSyncFromSpotify = async () => {
-    setIsSyncing(true);
-    setIsLoading(true);
+    setIsSyncing(true)
+    setIsLoading(true)
 
     try {
       // 1. Fetch from Spotify and save to DB
-      await axios.get("/api/tracks/recently-played");
+      await axios.get('/api/tracks/recently-played')
 
       // 2. Fetch updated top songs
-      await fetchTopSongs();
+      await fetchTopSongs()
     } catch (error) {
-      console.error("Failed to sync from Spotify:", error);
-      setIsLoading(false);
+      console.error('Failed to sync from Spotify:', error)
+      setIsLoading(false)
     } finally {
-      setIsSyncing(false);
+      setIsSyncing(false)
     }
-  };
+  }
 
- useEffect(() => {
-  const timeoutId = setTimeout(() => {
-    void fetchTopSongs();
-  }, 0);
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      void fetchTopSongs()
+    }, 0)
 
-  return () => clearTimeout(timeoutId);
-}, [fetchTopSongs]);
+    return () => clearTimeout(timeoutId)
+  }, [fetchTopSongs])
 
   return (
     <div>
       <button onClick={handleSyncFromSpotify} disabled={isSyncing}>
-        {isSyncing ? "Syncing..." : "Refresh from Spotify"}
+        {isSyncing ? 'Syncing...' : 'Refresh from Spotify'}
       </button>
 
       <h2>Top 15 Songs</h2>
@@ -70,5 +70,5 @@ export default function TopSongs() {
         </ol>
       )}
     </div>
-  );
+  )
 }
