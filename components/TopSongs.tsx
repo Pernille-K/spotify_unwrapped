@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Song = {
   name: string;
@@ -10,11 +10,10 @@ type Song = {
 
 export default function TopSongs() {
   const [songs, setSongs] = useState<Song[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isSyncing, setIsSyncing] = useState(false);
 
-  const fetchTopSongs = async () => {
-    setIsLoading(true);
+  const fetchTopSongs = useCallback(async () => {
     try {
       const response = await axios.get("/api/tracks/top-songs");
       setSongs(response.data);
@@ -23,23 +22,33 @@ export default function TopSongs() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   const handleSyncFromSpotify = async () => {
     setIsSyncing(true);
+    setIsLoading(true);
+
     try {
-      await axios.get("/api/tracks/recently-played"); // 1. Fetch from Spotify & save to DB
-      await fetchTopSongs();                           // 2. Re-fetch updated top songs
+      // 1. Fetch from Spotify and save to DB
+      await axios.get("/api/tracks/recently-played");
+
+      // 2. Fetch updated top songs
+      await fetchTopSongs();
     } catch (error) {
       console.error("Failed to sync from Spotify:", error);
+      setIsLoading(false);
     } finally {
       setIsSyncing(false);
     }
   };
 
-  useEffect(() => {
-    fetchTopSongs();
-  }, []);
+ useEffect(() => {
+  const timeoutId = setTimeout(() => {
+    void fetchTopSongs();
+  }, 0);
+
+  return () => clearTimeout(timeoutId);
+}, [fetchTopSongs]);
 
   return (
     <div>
@@ -48,12 +57,13 @@ export default function TopSongs() {
       </button>
 
       <h2>Top 15 Songs</h2>
+
       {isLoading ? (
         <p>Loading...</p>
       ) : (
         <ol>
           {songs.map((song, index) => (
-            <li key={index}>
+            <li key={`${song.name}-${index}`}>
               {song.name} - Played {song.play_count} times
             </li>
           ))}

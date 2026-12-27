@@ -46,7 +46,7 @@ export const addGenresFromSpotify = async (genres: string[]) => {
   );
 
   return [
-    ...result.rows.map((row) => row.id),
-    ...existingGenres.rows.map((row) => row.id),
+    ...result.rows.map((row: { id: string }) => row.id),
+    ...existingGenres.rows.map((row: { id: string }) => row.id),
   ];
 };

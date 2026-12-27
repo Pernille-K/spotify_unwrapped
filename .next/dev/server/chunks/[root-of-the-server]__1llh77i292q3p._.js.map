@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/pernilleklarpas/Code/spotify_unwrapped/app/auth/login/route.ts"],"sourcesContent":["import { NextResponse } from \"next/server\";\n\nexport async function GET() {\n  const clientId = process.env.SPOTIFY_CLIENT_ID!;\n  const redirectUri = process.env.SPOTIFY_REDIRECT_URI!;\n  const scopes = [\"user-top-read\", \"user-read-recently-played\"].join(\"%20\");\n\n  const authUrl = `https://accounts.spotify.com/authorize?client_id=${clientId}&response_type=code&redirect_uri=${redirectUri}&scope=${scopes}`;\n\n  return NextResponse.redirect(authUrl);\n}"],"names":["GET","clientId","process","env","SPOTIFY_CLIENT_ID","redirectUri","SPOTIFY_REDIRECT_URI","scopes","join","authUrl","redirect"],"mappings":";;;;AAAA;;AAEO,eAAeA;IACpB,MAAMC,WAAWC,QAAQC,GAAG,CAACC,iBAAiB;IAC9C,MAAMC,cAAcH,QAAQC,GAAG,CAACG,oBAAoB;IACpD,MAAMC,SAAS;QAAC;QAAiB;KAA4B,CAACC,IAAI,CAAC;IAEnE,MAAMC,UAAU,CAAC,iDAAiD,EAAER,SAAS,iCAAiC,EAAEI,YAAY,OAAO,EAAEE,QAAQ;IAE7I,OAAO,gJAAY,CAACG,QAAQ,CAACD;AAC/B"}}]
-}

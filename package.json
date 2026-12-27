@@ -9,12 +9,11 @@
     "migrate:rollback": "knex migrate:rollback"
   },
   "devDependencies": {
-    "@types/express": "^5.0.0",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "typescript": "^7.1.2"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3"
   },
   "dependencies": {
     "@upstash/qstash": "^2.7.20",
