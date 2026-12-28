@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 // import { DarkModeToggle } from "./DarkModeToggle";
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
-import './App.css'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
