@@ -3,7 +3,8 @@
     "repo",
     "auth",
     "style",
-    "ui"
+    "ui",
+    "refactor"
   ],
   "css.lint.unknownAtRules": "ignore"
 }
