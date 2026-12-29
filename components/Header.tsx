@@ -5,7 +5,7 @@ import SyncButton from './SyncButton';
 
 export async function Header() {
 
-    const userId = "true"
+    const userId = await getAuthenticatedUser();
 
     return (
         <header>
