@@ -2,8 +2,8 @@
   "conventionalCommits.scopes": [
     "repo",
     "auth",
-    "style"
+    "style",
+    "ui"
   ],
-    "css.lint.unknownAtRules": "ignore"
+  "css.lint.unknownAtRules": "ignore"
 }
-
