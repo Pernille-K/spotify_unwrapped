@@ -1,32 +1,14 @@
 'use client'
 
-import axios from 'axios'
-import { useState } from 'react'
+import { useSpotifySync } from "@/hooks/useSpotifySync";
+import { Button } from "./react-aria-components/Button";
 
-export default function SyncButton({ onSynced }: { onSynced?: () => void }) {
-  const [syncing, setSyncing] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  const handleSync = async () => {
-    setSyncing(true)
-    setError(null)
-    try {
-      await axios.get('/api/tracks/recently-played')
-      onSynced?.() // tell dashboard to reload data
-    } catch (err) {
-      console.error(err)
-      setError('Failed to sync with Spotify')
-    } finally {
-      setSyncing(false)
-    }
-  }
+export default function SyncButton() {
+  const { sync, isSyncing, error } = useSpotifySync();
 
   return (
     <div>
-      <button onClick={handleSync} disabled={syncing}>
-        {syncing ? 'Syncing...' : 'Refresh from Spotify'}
-      </button>
-      {error && <p>{error}</p>}
-    </div>
-  )
+      <Button isPending={isSyncing} onPress={sync}>Sync from Spotify</Button>
+      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+    </div>)
 }
