@@ -7,9 +7,10 @@ export const getTopSongs = async (limit = 15) => {
   const result = await pool.query(
     `
    SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
-    FROM track
+    FROM play
+    JOIN track ON play.fk_track = track.id
     JOIN artist ON track.fk_artist = artist.id
-    GROUP BY track.spotify_id, track.name, artist.name
+    GROUP BY track.id, track.spotify_id, track.name, artist.name
     ORDER BY play_count DESC
     LIMIT $1;
   `,
@@ -23,11 +24,12 @@ export const topTracksMonth = async (month: number, year: number) => {
   const result = await pool.query(
     `
     SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
-    FROM track
+    FROM play
+    JOIN track ON play.fk_track = track.id
     JOIN artist ON track.fk_artist = artist.id
-    WHERE DATE_PART('month', played_at) = $1
-      AND DATE_PART('year', played_at) = $2
-    GROUP BY track.spotify_id, track.name, artist.name
+    WHERE DATE_PART('month', play.played_at) = $1
+      AND DATE_PART('year', play.played_at) = $2
+    GROUP BY track.id, track.spotify_id, track.name, artist.name
     ORDER BY play_count DESC
     LIMIT 15;
     `,
@@ -41,10 +43,11 @@ export const topArtistsMonth = async (month: number, year: number) => {
   const result = await pool.query(
     `
       SELECT artist.name, COUNT(*)::int AS play_count
-      FROM track
+      FROM play
+      JOIN track ON play.fk_track = track.id
       JOIN artist ON track.fk_artist = artist.id
-      WHERE DATE_PART('month', played_at) = $1
-        AND DATE_PART('year', played_at) = $2
+      WHERE DATE_PART('month', play.played_at) = $1
+        AND DATE_PART('year', play.played_at) = $2
       GROUP BY artist.id, artist.name
       ORDER BY play_count DESC
       LIMIT 15;
@@ -54,15 +57,16 @@ export const topArtistsMonth = async (month: number, year: number) => {
   return result.rows
 }
 
-// Top 15 genres for a given month and year
+// Top 5 genres for a given month and year
 export const topGenres = async (month: number, year: number) => {
   const result = await pool.query(
     `
       SELECT genre.name, COUNT(*)::int AS play_count
-      FROM track
+      FROM play
+      JOIN track ON play.fk_track = track.id
       JOIN genre ON track.fk_genre = genre.id
-      WHERE DATE_PART('month', played_at) = $1
-        AND DATE_PART('year', played_at) = $2
+      WHERE DATE_PART('month', play.played_at) = $1
+        AND DATE_PART('year', play.played_at) = $2
       GROUP BY genre.id,genre.name
       ORDER BY play_count DESC
       LIMIT 5;
