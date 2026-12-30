@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Dialog, DialogTrigger, Popover } from "react-aria-components";
-import { LogoutButton } from "./LogoutButton";
+import { LogoutButton } from "../LogoutButton";
 
 export function UserMenu({ username = "Logged in" }: { username?: string }) {
   return (
