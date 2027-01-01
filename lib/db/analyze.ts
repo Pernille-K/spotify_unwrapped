@@ -70,7 +70,8 @@ export const getTotalSongs = async () => {
     `
    SELECT COUNT(*) AS total
    FROM play
-  `  )
+  `
+  )
   return Number(result.rows[0]?.total ?? 0)
 }
 
@@ -79,8 +80,9 @@ export const getTotalIndividualSongs = async () => {
     `
    SELECT COUNT(*) AS total
    FROM track
-  `  )
-  return Number(result.rows[0]?.total ?? 0);
+  `
+  )
+  return Number(result.rows[0]?.total ?? 0)
 }
 
 export const getTotalListeningTime = async () => {
@@ -89,8 +91,7 @@ export const getTotalListeningTime = async () => {
     SELECT COALESCE(SUM(t.track_length), 0) AS total
     FROM play p
     JOIN track t ON p.fk_track = t.id
-  `  )
-  return Number(result.rows[0]?.total ?? 0);
+  `
+  )
+  return Number(result.rows[0]?.total ?? 0)
 }
-
-

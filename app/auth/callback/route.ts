@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
       headers: { Authorization: `Bearer ${access_token}` },
     })
 
-    const spotifyUserId:string = profileRes.data.id
+    const spotifyUserId: string = profileRes.data.id
 
     // Make sure who logged in is you
     if (spotifyUserId !== process.env.ALLOWED_SPOTIFY_USER_ID) {
@@ -48,17 +48,17 @@ export async function GET(req: NextRequest) {
     await saveTokensToDb(CLIENT_ID, access_token, refresh_token, expiresAt)
 
     // Create the redirect and attach the cookie
-const res = NextResponse.redirect(new URL('/', req.url))
-res.cookies.set(SESSION_COOKIE_NAME, createSessionToken(spotifyUserId), {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
-  path: '/',
-  maxAge: 60 * 60 * 24 * 7, // 7 days
-})
+    const res = NextResponse.redirect(new URL('/', req.url))
+    res.cookies.set(SESSION_COOKIE_NAME, createSessionToken(spotifyUserId), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 7, // 7 days
+    })
 
-return res
-    } catch (error) {
+    return res
+  } catch (error) {
     console.error('Spotify callback error:', error)
 
     if (error instanceof AxiosError) {

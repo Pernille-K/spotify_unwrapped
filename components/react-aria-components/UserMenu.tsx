@@ -1,14 +1,12 @@
-"use client";
+'use client'
 
-import { Button, Dialog, DialogTrigger, Popover } from "react-aria-components";
-import { LogoutButton } from "../LogoutButton";
+import { Button, Dialog, DialogTrigger, Popover } from 'react-aria-components'
+import { LogoutButton } from '../LogoutButton'
 
-export function UserMenu({ username = "Logged in" }: { username?: string }) {
+export function UserMenu({ username = 'Logged in' }: { username?: string }) {
   return (
     <DialogTrigger>
-      <Button className="cursor-pointer rounded px-3 py-1.5 hover:bg-black/10">
-        {username} ▾
-      </Button>
+      <Button className="cursor-pointer rounded px-3 py-1.5 hover:bg-black/10">{username} ▾</Button>
 
       <Popover className="rounded-lg border bg-white p-2 shadow-md">
         <Dialog className="outline-none">
@@ -16,5 +14,5 @@ export function UserMenu({ username = "Logged in" }: { username?: string }) {
         </Dialog>
       </Popover>
     </DialogTrigger>
-  );
+  )
 }

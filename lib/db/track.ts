@@ -26,9 +26,10 @@ export const addTrack = async (
 ) => {
   if (await trackExists(trackId, playedAt)) return // Skip if this exact play of song was already synced earlier
 
-  const existingTrack = await pool.query(`SELECT id, image_url FROM track WHERE spotify_id = $1 LIMIT 1`, [
-    trackId,
-  ])
+  const existingTrack = await pool.query(
+    `SELECT id, image_url FROM track WHERE spotify_id = $1 LIMIT 1`,
+    [trackId]
+  )
 
   let dbTrackId: number
 
@@ -36,10 +37,7 @@ export const addTrack = async (
     dbTrackId = existingTrack.rows[0].id
     // Backfill album art if this track was saved before the migration
     if (!existingTrack.rows[0].image_url && imageUrl) {
-      await pool.query(`UPDATE track SET image_url = $1 WHERE id = $2`, [
-        imageUrl,
-        dbTrackId,
-      ]);
+      await pool.query(`UPDATE track SET image_url = $1 WHERE id = $2`, [imageUrl, dbTrackId])
     }
   } else {
     const artistId = await addArtist(artistSpotifyId, artistName)
@@ -58,7 +56,7 @@ export const addTrack = async (
       artistId,
       trackId,
       trackLength,
-      imageUrl
+      imageUrl,
     ])
 
     dbTrackId = trackResult.rows[0].id

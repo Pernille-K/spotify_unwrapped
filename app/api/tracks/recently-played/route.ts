@@ -7,10 +7,10 @@ import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
 // This route fetches the user's recently played tracks from Spotify, saves them to the database, and returns them as a JSON response
 // Calls getValidAccessToken() (auto-refreshing if needed), pulls up to your last 50 plays + each artist's genres from Spotify, saves any new plays to track / artist / genre, and returns your full track history (getAllTracks())
 export async function GET() {
-const userId = await getAuthenticatedUser()
-if (!userId) {
-  return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-}
+  const userId = await getAuthenticatedUser()
+  if (!userId) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
 
   try {
     const accessToken = await getValidAccessToken()
