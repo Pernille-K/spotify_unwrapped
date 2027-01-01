@@ -1,77 +1,66 @@
 import { pool } from './index'
 
-//Top songs = most played
+type StatsFilter = {
+  month?: number
+  year?: number
+  limit?: number
+}
 
-// Top songs all-time
-export const getTopSongs = async (limit = 15) => {
+//Top = most played
+
+// Top songs
+export const getTopSongs = async ({ month, year, limit = 15 }: StatsFilter = {}) => {
   const result = await pool.query(
     `
    SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count, track.image_url
     FROM play
     JOIN track ON play.fk_track = track.id
     JOIN artist ON track.fk_artist = artist.id
+    WHERE ($1::int IS NULL OR DATE_PART('month', play.played_at) = $1)
+      AND ($2::int IS NULL OR DATE_PART('year', play.played_at) = $2)
     GROUP BY track.id, track.spotify_id, track.name, artist.name
     ORDER BY play_count DESC
-    LIMIT $1;
+    LIMIT $3;
   `,
-    [limit]
+    [month ?? null, year ?? null, limit]
   )
   return result.rows
 }
 
-// Top 15 tracks for a given month and year
-export const topTracksMonth = async (month: number, year: number) => {
-  const result = await pool.query(
-    `
-    SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count, track.image_url
-    FROM play
-    JOIN track ON play.fk_track = track.id
-    JOIN artist ON track.fk_artist = artist.id
-    WHERE DATE_PART('month', play.played_at) = $1
-      AND DATE_PART('year', play.played_at) = $2
-    GROUP BY track.id, track.spotify_id, track.name, artist.name
-    ORDER BY play_count DESC
-    LIMIT 15;
-    `,
-    [month, year]
-  )
-  return result.rows
-}
-
-// Top 15 artists for a given month and year
-export const topArtistsMonth = async (month: number, year: number) => {
+// Top artists
+export const getTopArtists = async ({ month, year, limit = 10 }: StatsFilter = {}) => {
   const result = await pool.query(
     `
       SELECT artist.name, COUNT(*)::int AS play_count
       FROM play
       JOIN track ON play.fk_track = track.id
       JOIN artist ON track.fk_artist = artist.id
-      WHERE DATE_PART('month', play.played_at) = $1
-        AND DATE_PART('year', play.played_at) = $2
+      WHERE ($1::int IS NULL OR DATE_PART('month', play.played_at) = $1)
+        AND ($2::int IS NULL OR DATE_PART('year', play.played_at) = $2)
       GROUP BY artist.id, artist.name
       ORDER BY play_count DESC
-      LIMIT 15;
+      LIMIT $3;
       `,
-    [month, year]
+    [month ?? null, year ?? null, limit]
   )
   return result.rows
 }
 
-// Top 5 genres for a given month and year
-export const topGenres = async (month: number, year: number) => {
+// Top genres
+export const getTopGenres = async ({ month, year, limit = 5 }: StatsFilter = {}) => {
   const result = await pool.query(
     `
       SELECT genre.name, COUNT(*)::int AS play_count
       FROM play
       JOIN track ON play.fk_track = track.id
       JOIN genre ON track.fk_genre = genre.id
-      WHERE DATE_PART('month', play.played_at) = $1
-        AND DATE_PART('year', play.played_at) = $2
+      WHERE ($1::int IS NULL OR DATE_PART('month', play.played_at) = $1)
+        AND ($2::int IS NULL OR DATE_PART('year', play.played_at) = $2)
       GROUP BY genre.id,genre.name
       ORDER BY play_count DESC
-      LIMIT 5;
+      LIMIT $3;
       `,
-    [month, year]
+    [month ?? null, year ?? null, limit]
   )
   return result.rows
 }
