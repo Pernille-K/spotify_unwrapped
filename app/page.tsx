@@ -7,7 +7,7 @@ import TopSongs from '@/components/TopSongs'
 import { ListeningStats } from '@/components/ListeningStats'
 import { getTotalSongs, getTotalIndividualSongs, getTotalListeningTime } from "@/lib/db/analyze";
 import { getTopArtists } from '@/lib/db/analyze';
-import { TopArtistBarChart } from '@/components/charts/TopArtistsBarChart'
+// import { TopArtistBarChart } from '@/components/charts/TopArtistsBarChart'
 
 export default async function DashboardPage() {
   const userId = await getAuthenticatedUser()
@@ -31,7 +31,7 @@ export default async function DashboardPage() {
     <main className="mx-auto max-w-5xl px-5 py-6 flex flex-col gap-6">
       <ListeningStats totalSongs={totalSongs} totalIndividualSongs={totalIndividualSongs} totalListeningTime={totalListeningTime} />
       <TopSongs songs={songs} />
-      <TopArtistBarChart artists={topArtists} />
+      {/* <TopArtistBarChart artists={topArtists} /> */}
     </main>
   )
 }
