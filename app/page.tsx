@@ -1,11 +1,7 @@
 export const dynamic = 'force-dynamic'
 
-import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
-import { LoginButton } from '@/components/LoginButton'
-import { getTopSongs } from '@/lib/db/analyze'
-import TopSongs from '@/components/TopSongs'
-import { ListeningStats } from '@/components/ListeningStats'
 import {
+  getTopSongs,
   getTotalSongs,
   getTotalIndividualSongs,
   getTotalListeningTime,
@@ -13,22 +9,29 @@ import {
   getListeningByHour,
   getListeningOverTime,
 } from '@/lib/db/analyze'
-import { TopArtistChart } from '@/components/charts/TopArtistsChart'
 import { formatListeningByHour, formatListeningOverTime } from '@/lib/utils/formatStats'
+import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
+import { LoginButton } from '@/components/LoginButton'
+import TopSongs from '@/components/TopSongs'
+import { ListeningStats } from '@/components/ListeningStats'
+import { TopArtistChart } from '@/components/charts/TopArtistsChart'
 import { ListeningChartsCard } from '@/components/ListeningChartsCard'
 import { ListeningOverTimeChart } from '@/components/ListeningOverTimeChart'
+import { DateFilter } from '@/components/DateFilter'
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ from?: string; to?: string }> }) {
+  const { from, to } = await searchParams
+
   const userId = await getAuthenticatedUser()
 
   const [songs, totalSongs, totalIndividualSongs, totalListeningTime, topArtists, rawListeningByHour, rawListeningOverTimeData] = await Promise.all([
-    getTopSongs(),
-    getTotalSongs(),
-    getTotalIndividualSongs(),
-    getTotalListeningTime(),
-    getTopArtists(),
-    getListeningByHour(),
-    getListeningOverTime(),
+    getTopSongs({ from, to }),
+    getTotalSongs({ from, to }),
+    getTotalIndividualSongs({ from, to }),
+    getTotalListeningTime({ from, to }),
+    getTopArtists({ from, to }),
+    getListeningByHour({ from, to }),
+    getListeningOverTime({ from, to }),
   ])
 
   const formattedListeningByHour = formatListeningByHour(rawListeningByHour)
@@ -47,6 +50,8 @@ export default async function DashboardPage() {
   // Logged in? Render existing Spotify data page
   return (
     <main className="mx-auto max-w-5xl px-5 py-6 flex flex-col gap-6">
+      <DateFilter />
+
       <ListeningStats totalSongs={totalSongs} totalIndividualSongs={totalIndividualSongs} totalListeningTime={totalListeningTime} />
       <TopSongs songs={songs} />
       <TopArtistChart artists={topArtists} />
