@@ -52,21 +52,10 @@ export const TopArtistChart = ({ artists }: { artists: Artist[] }) => {
           name="Plays"
           fill="var(--color-primary)"
           activeBar={false}
-          shape={(props) => (
-            <Rectangle
-              {...props}
-              radius={[0, 5, 5, 0]}
-              fill="var(--color-primary)"
-              fillOpacity={props.index === 0 ? 1 : 0.45}
-            />
-          )}
+          shape={(props) => <Rectangle {...props} radius={[0, 5, 5, 0]} fill="var(--color-primary)" fillOpacity={props.index === 0 ? 1 : 0.45} />}
         />
       </BarChart>
-      <StatsInfo
-        label={hovered?.name}
-        value={hovered ? `${hovered.play_count} plays` : null}
-        placeholder="Hover over a bar to inspect an artist"
-      />
+      <StatsInfo label={hovered?.name} value={hovered ? `${hovered.play_count} plays` : null} placeholder="Hover over a bar to inspect an artist" />
     </div>
   )
 }

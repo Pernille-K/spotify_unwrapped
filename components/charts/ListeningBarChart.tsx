@@ -40,14 +40,7 @@ export function ListeningBarChart({ data }: { data: HourData[] }) {
               dataKey="minutes"
               shape={(props) => {
                 const isPeak = peakMinutes > 0 && props.payload?.minutes === peakMinutes
-                return (
-                  <Rectangle
-                    {...props}
-                    radius={[4, 4, 0, 0]}
-                    fill="var(--color-primary)"
-                    fillOpacity={isPeak ? 1 : 0.45}
-                  />
-                )
+                return <Rectangle {...props} radius={[4, 4, 0, 0]} fill="var(--color-primary)" fillOpacity={isPeak ? 1 : 0.45} />
               }}
             />
           </BarChart>

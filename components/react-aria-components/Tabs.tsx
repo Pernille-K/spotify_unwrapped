@@ -17,10 +17,7 @@ export function Tabs({ className = '', ...props }: Omit<TabsProps, 'className'> 
   return <RACTabs {...props} className={`flex flex-col gap-4 ${className}`} />
 }
 
-export function TabList<T extends object>({
-  className = '',
-  ...props
-}: Omit<TabListProps<T>, 'className'> & { className?: string }) {
+export function TabList<T extends object>({ className = '', ...props }: Omit<TabListProps<T>, 'className'> & { className?: string }) {
   return <RACTabList {...props} className={`flex w-fit gap-1 rounded-lg bg-secondary p-1 ${className}`} />
 }
 
@@ -33,10 +30,7 @@ export function Tab({ className = '', ...props }: Omit<TabProps, 'className'> & 
   )
 }
 
-export function TabPanels<T extends object>({
-  className = '',
-  ...props
-}: Omit<TabPanelsProps<T>, 'className'> & { className?: string }) {
+export function TabPanels<T extends object>({ className = '', ...props }: Omit<TabPanelsProps<T>, 'className'> & { className?: string }) {
   return <RACTabPanels {...props} className={className} />
 }
 
