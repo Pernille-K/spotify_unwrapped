@@ -5,7 +5,8 @@
     "style",
     "ui",
     "refactor",
-    "db"
+    "db",
+    "stats"
   ],
   "css.lint.unknownAtRules": "ignore"
 }
