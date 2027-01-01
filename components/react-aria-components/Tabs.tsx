@@ -13,10 +13,7 @@ import {
   type TabPanelProps,
 } from 'react-aria-components'
 
-export function Tabs({
-  className = '',
-  ...props
-}: Omit<TabsProps, 'className'> & { className?: string }) {
+export function Tabs({ className = '', ...props }: Omit<TabsProps, 'className'> & { className?: string }) {
   return <RACTabs {...props} className={`flex flex-col gap-4 ${className}`} />
 }
 
@@ -24,18 +21,10 @@ export function TabList<T extends object>({
   className = '',
   ...props
 }: Omit<TabListProps<T>, 'className'> & { className?: string }) {
-  return (
-    <RACTabList
-      {...props}
-      className={`flex w-fit gap-1 rounded-lg bg-secondary p-1 ${className}`}
-    />
-  )
+  return <RACTabList {...props} className={`flex w-fit gap-1 rounded-lg bg-secondary p-1 ${className}`} />
 }
 
-export function Tab({
-  className = '',
-  ...props
-}: Omit<TabProps, 'className'> & { className?: string }) {
+export function Tab({ className = '', ...props }: Omit<TabProps, 'className'> & { className?: string }) {
   return (
     <RACTab
       {...props}
@@ -51,9 +40,6 @@ export function TabPanels<T extends object>({
   return <RACTabPanels {...props} className={className} />
 }
 
-export function TabPanel({
-  className = '',
-  ...props
-}: Omit<TabPanelProps, 'className'> & { className?: string }) {
+export function TabPanel({ className = '', ...props }: Omit<TabPanelProps, 'className'> & { className?: string }) {
   return <RACTabPanel {...props} className={`pt-2 ${className}`} />
 }

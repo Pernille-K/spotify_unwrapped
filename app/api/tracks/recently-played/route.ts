@@ -22,10 +22,7 @@ export async function GET() {
     const message = error instanceof Error ? error.message : 'Unknown error'
 
     if (message === 'MISSING_REFRESH_TOKEN' || message.startsWith('No tokens found')) {
-      return NextResponse.json(
-        { error: 'Not authenticated with Spotify. Please log in again.' },
-        { status: 401 }
-      )
+      return NextResponse.json({ error: 'Not authenticated with Spotify. Please log in again.' }, { status: 401 })
     }
 
     console.error('Error in /api/tracks/recently-played:', error)

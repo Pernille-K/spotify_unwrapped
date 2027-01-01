@@ -1,11 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import {
-  getTopArtists,
-  getTopGenres,
-  getTopSongs,
-  getListeningOverTime,
-  getListeningByHour,
-} from '@/lib/db/analyze'
+import { getTopArtists, getTopGenres, getTopSongs, getListeningOverTime, getListeningByHour } from '@/lib/db/analyze'
 import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
 import { formatListeningOverTime, formatListeningByHour } from '@/lib/utils/formatStats'
 

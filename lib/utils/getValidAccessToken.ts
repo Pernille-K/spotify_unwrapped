@@ -10,11 +10,7 @@ export async function getValidAccessToken() {
     throw new Error('SPOTIFY_CLIENT_ID is missing')
   }
 
-  const {
-    access_token: initialAccessToken,
-    refresh_token,
-    expires_at,
-  } = await fetchTokensFromDb(userId)
+  const { access_token: initialAccessToken, refresh_token, expires_at } = await fetchTokensFromDb(userId)
 
   let access_token = initialAccessToken
 

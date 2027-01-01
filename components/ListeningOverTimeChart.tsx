@@ -1,15 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import {
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from 'recharts'
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'
 import { StatsInfo } from '@/components/StatsInfo'
 
 type TimeData = {
@@ -51,18 +43,9 @@ export function ListeningOverTimeChart({ data }: { data: TimeData[] }) {
             onMouseLeave={() => setHovered(null)}
           >
             <CartesianGrid strokeDasharray="1 1" strokeOpacity={0.2} />
-            <XAxis
-              dataKey="date"
-              tickFormatter={formatDate}
-              minTickGap={20}
-              tickLine={false}
-              axisLine={false}
-            />
+            <XAxis dataKey="date" tickFormatter={formatDate} minTickGap={20} tickLine={false} axisLine={false} />
             <YAxis width={35} tickLine={false} axisLine={false} />
-            <Tooltip
-              content={() => null}
-              cursor={{ stroke: 'var(--color-muted)', strokeDasharray: '3 3' }}
-            />
+            <Tooltip content={() => null} cursor={{ stroke: 'var(--color-muted)', strokeDasharray: '3 3' }} />
             <Area
               type="monotone"
               dataKey="minutes"

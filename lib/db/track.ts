@@ -26,10 +26,7 @@ export const addTrack = async (
 ) => {
   if (await trackExists(trackId, playedAt)) return // Skip if this exact play of song was already synced earlier
 
-  const existingTrack = await pool.query(
-    `SELECT id, image_url FROM track WHERE spotify_id = $1 LIMIT 1`,
-    [trackId]
-  )
+  const existingTrack = await pool.query(`SELECT id, image_url FROM track WHERE spotify_id = $1 LIMIT 1`, [trackId])
 
   let dbTrackId: number
 
@@ -50,14 +47,7 @@ export const addTrack = async (
       RETURNING id;
     `
 
-    const trackResult = await pool.query(insertTrackQuery, [
-      name,
-      genreId,
-      artistId,
-      trackId,
-      trackLength,
-      imageUrl,
-    ])
+    const trackResult = await pool.query(insertTrackQuery, [name, genreId, artistId, trackId, trackLength, imageUrl])
 
     dbTrackId = trackResult.rows[0].id
   }

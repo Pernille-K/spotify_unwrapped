@@ -1,14 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import {
-  ResponsiveContainer,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  Radar,
-  Tooltip,
-} from 'recharts'
+import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar, Tooltip } from 'recharts'
 import { StatsInfo } from '@/components/StatsInfo'
 
 type HourData = {
@@ -48,10 +41,7 @@ export function ListeningClockChart({ data }: { data: HourData[] }) {
               tick={{ fontSize: 11, fill: 'var(--color-muted)' }}
               tickFormatter={(h) => `${h}`}
             />
-            <Tooltip
-              content={() => null}
-              cursor={{ stroke: 'black', strokeWidth: 2, strokeLinecap: 'round' }}
-            />
+            <Tooltip content={() => null} cursor={{ stroke: 'black', strokeWidth: 2, strokeLinecap: 'round' }} />
             <Radar
               dataKey="minutes"
               stroke="var(--color-primary)"
@@ -63,10 +53,7 @@ export function ListeningClockChart({ data }: { data: HourData[] }) {
         </ResponsiveContainer>
 
         {/* Clock ticks + center pin */}
-        <svg
-          viewBox="0 0 100 100"
-          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-        >
+        <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 z-10 h-full w-full">
           {HOURS.map((h) => {
             const angle = (h / 24) * 2 * Math.PI - Math.PI / 2
             const isMajor = h % 6 === 0 // Longer ticks at 0, 6, 12, 18

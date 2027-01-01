@@ -4,11 +4,7 @@ type StatsInfoProps = {
   placeholder?: string
 }
 
-export function StatsInfo({
-  label,
-  value,
-  placeholder = 'Hover over the chart to inspect',
-}: StatsInfoProps) {
+export function StatsInfo({ label, value, placeholder = 'Hover over the chart to inspect' }: StatsInfoProps) {
   return (
     <div className="mt-2 h-6 text-center text-sm">
       {label ? (

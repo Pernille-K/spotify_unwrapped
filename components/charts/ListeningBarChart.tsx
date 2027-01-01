@@ -6,16 +6,7 @@ type HourData = {
   minutes: number
 }
 
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Rectangle,
-} from 'recharts'
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Rectangle } from 'recharts'
 import { StatsInfo } from '@/components/StatsInfo'
 import { useState } from 'react'
 
@@ -43,10 +34,7 @@ export function ListeningBarChart({ data }: { data: HourData[] }) {
             <CartesianGrid strokeDasharray="1 1" strokeOpacity={0.2} />
             <XAxis dataKey="hour" tickFormatter={(h) => `${h}`} minTickGap={12} />
             <YAxis width={35} />
-            <Tooltip
-              content={() => null}
-              cursor={{ fill: 'var(--color-secondary)', opacity: 0.4 }}
-            />
+            <Tooltip content={() => null} cursor={{ fill: 'var(--color-secondary)', opacity: 0.4 }} />
 
             <Bar
               dataKey="minutes"

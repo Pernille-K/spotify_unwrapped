@@ -36,10 +36,10 @@ const getArtistBySpotifyId = async (spotifyId: string): Promise<number | null> =
 // Funksjon for å sette inn en ny artist i databasen
 const insertArtist = async (spotifyId: string, name: string): Promise<number> => {
   try {
-    const result = await pool.query(
-      'INSERT INTO artist (spotify_id, name) VALUES ($1, $2) RETURNING id',
-      [spotifyId, name]
-    )
+    const result = await pool.query('INSERT INTO artist (spotify_id, name) VALUES ($1, $2) RETURNING id', [
+      spotifyId,
+      name,
+    ])
 
     return result.rows[0].id
   } catch (err) {

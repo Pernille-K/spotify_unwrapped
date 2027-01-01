@@ -1,11 +1,6 @@
 import { pool } from './index'
 
-export const saveTokensToDb = async (
-  userId: string,
-  accessToken: string,
-  refreshToken: string,
-  expiresAt: number
-) => {
+export const saveTokensToDb = async (userId: string, accessToken: string, refreshToken: string, expiresAt: number) => {
   const query = `
     INSERT INTO user_tokens (user_id, access_token, refresh_token, expires_at)
     VALUES ($1, $2, $3, $4)
