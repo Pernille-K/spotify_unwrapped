@@ -30,17 +30,17 @@
 //   );
 // };
 
-"use client";
+'use client'
 
-import { Label, SwitchButton, SwitchField } from "react-aria-components";
+import { Label, SwitchButton, SwitchField } from 'react-aria-components'
 
 export function DarkModeToggle() {
-    return (
-        <SwitchField className="flex items-center gap-2">
-            <SwitchButton className="group inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-gray-400 p-0.5 transition-colors data-[selected]:bg-green-500">
-                <span className="h-5 w-5 rounded-full bg-white shadow transition-transform group-data-[selected]:translate-x-5" />
-            </SwitchButton>
-            <Label className="cursor-pointer select-none">Darkmode</Label>
-        </SwitchField>
-    );
+  return (
+    <SwitchField className="flex items-center gap-2">
+      <SwitchButton className="group inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-gray-400 p-0.5 transition-colors data-[selected]:bg-green-500">
+        <span className="h-5 w-5 rounded-full bg-white shadow transition-transform group-data-[selected]:translate-x-5" />
+      </SwitchButton>
+      <Label className="cursor-pointer select-none">Darkmode</Label>
+    </SwitchField>
+  )
 }

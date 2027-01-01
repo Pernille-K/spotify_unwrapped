@@ -1,12 +1,7 @@
-
 export function LogoutButton() {
-    return (
+  return (
     <div>
-        <a href="/auth/logout"
-    >
-            Logout
-            
-        </a>
+      <a href="/auth/logout">Logout</a>
     </div>
-    )
+  )
 }

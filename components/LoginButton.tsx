@@ -1,12 +1,7 @@
-
 export function LoginButton() {
-    return (
+  return (
     <div>
-        <a href="/auth/login"
-    >
-            Login with Spotify
-            
-        </a>
+      <a href="/auth/login">Login with Spotify</a>
     </div>
-    )
+  )
 }

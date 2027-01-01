@@ -1,12 +1,6 @@
 {
-  "conventionalCommits.scopes": [
-    "repo",
-    "auth",
-    "style",
-    "ui",
-    "refactor",
-    "db",
-    "stats"
-  ],
-  "css.lint.unknownAtRules": "ignore"
+  "conventionalCommits.scopes": ["repo", "auth", "style", "ui", "refactor", "db", "stats", "chart"],
+  "css.lint.unknownAtRules": "ignore",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
 }

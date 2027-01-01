@@ -15,7 +15,7 @@ const fetchAndSaveRecentlyPlayedTracks = async (accessToken: string) => {
       const artistName = item.track.artists[0]?.name
       const artistId = item.track.artists[0]?.id
       const trackLength = item.track.duration_ms
-      const image = item.track.album?.images?.[0]?.url ?? null;
+      const image = item.track.album?.images?.[0]?.url ?? null
 
       const genres = artistId ? await fetchArtistGenres(accessToken, artistId) : []
 

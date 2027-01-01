@@ -5,7 +5,6 @@ import fetchAndSaveRecentlyPlayedTracks from '@/lib/utils/trackUtils'
 
 // This route is triggered by QStash to fetch and save recently played tracks from Spotify
 async function handler() {
-  
   try {
     const accessToken = await getValidAccessToken()
     await fetchAndSaveRecentlyPlayedTracks(accessToken)
