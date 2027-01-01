@@ -4,7 +4,8 @@
     "auth",
     "style",
     "ui",
-    "refactor"
+    "refactor",
+    "db"
   ],
   "css.lint.unknownAtRules": "ignore"
 }
