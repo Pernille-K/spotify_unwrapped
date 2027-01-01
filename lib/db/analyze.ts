@@ -28,7 +28,7 @@ export const getTopSongs = async ({ month, year, limit = 15 }: StatsFilter = {})
 }
 
 // Top artists
-export const getTopArtist = async ({ month, year, limit = 15 }: StatsFilter = {}) => {
+export const getTopArtists = async ({ month, year, limit = 10 }: StatsFilter = {}) => {
   const result = await pool.query(
     `
       SELECT artist.name, COUNT(*)::int AS play_count
@@ -39,7 +39,7 @@ export const getTopArtist = async ({ month, year, limit = 15 }: StatsFilter = {}
         AND ($2::int IS NULL OR DATE_PART('year', play.played_at) = $2)
       GROUP BY artist.id, artist.name
       ORDER BY play_count DESC
-      LIMIT €3;
+      LIMIT $3;
       `,
     [month ?? null, year ?? null, limit]
   )
