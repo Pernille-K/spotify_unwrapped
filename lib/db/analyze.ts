@@ -75,3 +75,33 @@ export const topGenres = async (month: number, year: number) => {
   )
   return result.rows
 }
+
+export const getTotalSongs = async () => {
+  const result = await pool.query(
+    `
+   SELECT COUNT(*) AS total
+   FROM play
+  `  )
+  return Number(result.rows[0]?.total ?? 0)
+}
+
+export const getTotalIndividualSongs = async () => {
+  const result = await pool.query(
+    `
+   SELECT COUNT(*) AS total
+   FROM track
+  `  )
+  return Number(result.rows[0]?.total ?? 0);
+}
+
+export const getTotalListeningTime = async () => {
+  const result = await pool.query(
+    `
+    SELECT COALESCE(SUM(t.track_length), 0) AS total
+    FROM play p
+    JOIN track t ON p.fk_track = t.id
+  `  )
+  return Number(result.rows[0]?.total ?? 0);
+}
+
+
