@@ -6,7 +6,7 @@ import { pool } from './index'
 export const getTopSongs = async (limit = 15) => {
   const result = await pool.query(
     `
-   SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
+   SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count, track.image_url
     FROM play
     JOIN track ON play.fk_track = track.id
     JOIN artist ON track.fk_artist = artist.id
@@ -23,7 +23,7 @@ export const getTopSongs = async (limit = 15) => {
 export const topTracksMonth = async (month: number, year: number) => {
   const result = await pool.query(
     `
-    SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count
+    SELECT track.name, artist.name AS artist_name, COUNT(*)::int AS play_count, track.image_url
     FROM play
     JOIN track ON play.fk_track = track.id
     JOIN artist ON track.fk_artist = artist.id
@@ -71,7 +71,7 @@ export const topGenres = async (month: number, year: number) => {
       ORDER BY play_count DESC
       LIMIT 5;
       `,
-    [year]
+    [month, year]
   )
   return result.rows
 }
