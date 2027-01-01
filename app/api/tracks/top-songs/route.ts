@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getTopSongs } from '@/lib/db/analyze'
 import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
-
+// TODO: think this can be deleted now?
 // Uses getTopSongs from db/track.ts to fetch the most played (top) songs and return them as a JSON response
 export async function GET() {
   const userId = await getAuthenticatedUser()

@@ -9,30 +9,26 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const now = new Date()
-  const month = Number(req.nextUrl.searchParams.get('month')) || now.getMonth() + 1
-  const year = Number(req.nextUrl.searchParams.get('year')) || now.getFullYear()
+  const from = req.nextUrl.searchParams.get('from') ?? undefined
+  const to = req.nextUrl.searchParams.get('to') ?? undefined
 
   try {
     const [tracks, artists, genres, listeningOverTime, listeningByHour] = await Promise.all([
-      getTopSongs({ month, year }),
-      getTopArtists({ month, year }),
-      getTopGenres({ month, year }),
-      getListeningOverTime({ month, year }),
-      getListeningByHour({ month, year }),
+      getTopSongs({ from, to }),
+      getTopArtists({ from, to }),
+      getTopGenres({ from, to }),
+      getListeningOverTime({ from, to }),
+      getListeningByHour({ from, to }),
     ])
 
-    const formattedListeningOverTime = formatListeningOverTime(listeningOverTime)
-    const formattedListeningByHour = formatListeningByHour(listeningByHour)
-
     return NextResponse.json({
-      month,
-      year,
+      from: from ?? null,
+      to: to ?? null,
       tracks,
       artists,
       genres,
-      listeningOverTime: formattedListeningOverTime,
-      listeningByHour: formattedListeningByHour,
+      listeningOverTime: formatListeningOverTime(listeningOverTime),
+      listeningByHour: formatListeningByHour(listeningByHour),
     })
   } catch (error) {
     console.error('Error fetching analytics:', error)
