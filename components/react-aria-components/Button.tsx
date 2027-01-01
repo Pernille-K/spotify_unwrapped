@@ -15,16 +15,8 @@ export function Button({ children, className = '', ...props }: SimpleButtonProps
         <>
           {children}
           {isPending && (
-            <span
-              aria-hidden
-              className="absolute inset-0 flex items-center justify-center text-white"
-            >
-              <svg
-                className="w-4 h-4 animate-spin"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-              >
+            <span aria-hidden className="absolute inset-0 flex items-center justify-center text-white">
+              <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <circle cx="12" cy="12" r="10" strokeWidth="4" className="opacity-25" />
                 <circle
                   cx="12"

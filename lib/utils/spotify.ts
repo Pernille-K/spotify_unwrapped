@@ -1,14 +1,11 @@
 import axios from 'axios'
 
 export const fetchRecentlyPlayedTracks = async (accessToken: string) => {
-  const response = await axios.get(
-    'https://api.spotify.com/v1/me/player/recently-played?limit=50',
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    }
-  )
+  const response = await axios.get('https://api.spotify.com/v1/me/player/recently-played?limit=50', {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  })
   return response.data.items
 }
 

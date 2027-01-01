@@ -30,9 +30,7 @@ export const addGenresFromSpotify = async (genres: string[]) => {
      RETURNING id`
   )
 
-  const existingGenres = await pool.query(`SELECT id FROM genre WHERE name = ANY($1::text[])`, [
-    genres,
-  ])
+  const existingGenres = await pool.query(`SELECT id FROM genre WHERE name = ANY($1::text[])`, [genres])
 
   return [
     ...result.rows.map((row: { id: string }) => row.id),

@@ -62,10 +62,7 @@ export async function GET(req: NextRequest) {
     console.error('Spotify callback error:', error)
 
     if (error instanceof AxiosError) {
-      return NextResponse.json(
-        { error: error.response?.data || 'Failed to authenticate' },
-        { status: 500 }
-      )
+      return NextResponse.json({ error: error.response?.data || 'Failed to authenticate' }, { status: 500 })
     }
 
     return NextResponse.json(

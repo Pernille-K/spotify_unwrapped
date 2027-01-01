@@ -65,6 +65,7 @@ export const getTopGenres = async ({ month, year, limit = 5 }: StatsFilter = {})
   return result.rows
 }
 
+// Total songs
 export const getTotalSongs = async () => {
   const result = await pool.query(
     `
@@ -75,6 +76,7 @@ export const getTotalSongs = async () => {
   return Number(result.rows[0]?.total ?? 0)
 }
 
+// Total individual songs
 export const getTotalIndividualSongs = async () => {
   const result = await pool.query(
     `
@@ -85,6 +87,7 @@ export const getTotalIndividualSongs = async () => {
   return Number(result.rows[0]?.total ?? 0)
 }
 
+// Total listening time
 export const getTotalListeningTime = async () => {
   const result = await pool.query(
     `
@@ -94,4 +97,44 @@ export const getTotalListeningTime = async () => {
   `
   )
   return Number(result.rows[0]?.total ?? 0)
+}
+
+// Listening over time
+export const getListeningOverTime = async ({ month, year }: StatsFilter = {}) => {
+  const result = await pool.query(
+    `
+      SELECT
+        DATE_TRUNC('day', play.played_at) AS date,
+        COUNT(*)::int AS play_count,
+        SUM(track.track_length) AS total_length
+      FROM play
+      JOIN track ON play.fk_track = track.id
+      WHERE ($1::int IS NULL OR DATE_PART('month', play.played_at) = $1)
+        AND ($2::int IS NULL OR DATE_PART('year', play.played_at) = $2)
+      GROUP BY date
+      ORDER BY date ASC;
+      `,
+    [month ?? null, year ?? null]
+  )
+  return result.rows
+}
+
+// Listening by hour
+export const getListeningByHour = async ({ month, year }: StatsFilter = {}) => {
+  const result = await pool.query(
+    `
+      SELECT
+        EXTRACT(HOUR FROM play.played_at)::int AS hour,
+        COUNT(*)::int AS play_count,
+        SUM(track.track_length) AS total_length
+      FROM play
+      JOIN track ON play.fk_track = track.id
+      WHERE ($1::int IS NULL OR DATE_PART('month', play.played_at) = $1)
+        AND ($2::int IS NULL OR DATE_PART('year', play.played_at) = $2)
+      GROUP BY hour
+      ORDER BY hour ASC;
+      `,
+    [month ?? null, year ?? null]
+  )
+  return result.rows
 }

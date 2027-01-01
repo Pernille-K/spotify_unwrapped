@@ -3,11 +3,7 @@ type ListeningStatsProps = {
   totalIndividualSongs: number
   totalListeningTime: number
 }
-export function ListeningStats({
-  totalSongs,
-  totalIndividualSongs,
-  totalListeningTime,
-}: ListeningStatsProps) {
+export function ListeningStats({ totalSongs, totalIndividualSongs, totalListeningTime }: ListeningStatsProps) {
   const listeningTimeInMinutes = Math.round(totalListeningTime / 60000)
 
   return (
