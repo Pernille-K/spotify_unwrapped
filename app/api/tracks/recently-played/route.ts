@@ -3,7 +3,7 @@ import { getAllTracks } from '@/lib/db/track'
 import { getValidAccessToken } from '@/lib/utils/getValidAccessToken'
 import fetchAndSaveRecentlyPlayedTracks from '@/lib/utils/trackUtils'
 import { getAuthenticatedUser } from '@/lib/utils/getAuthenticatedUser'
-
+// Syncs new plays from Spotify into the database
 // This route fetches the user's recently played tracks from Spotify, saves them to the database, and returns them as a JSON response
 // Calls getValidAccessToken() (auto-refreshing if needed), pulls up to your last 50 plays + each artist's genres from Spotify, saves any new plays to track / artist / genre, and returns your full track history (getAllTracks())
 export async function GET() {

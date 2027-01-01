@@ -5,6 +5,7 @@
   --foreground: #171717;
   --header: #f5f5f5;
   --card: #f5f5f5;
+  --button-bg: #fff;
   --tooltip-bg: #cccccc;
   --border: #d4d4d4;
   --primary: #1db954;
@@ -18,10 +19,11 @@
     --foreground: #ededed;
     --header: #121212;
     --card: #171717;
+    --button-bg: #242424;
     --tooltip-bg: #18181b;
     --border: #404040;
     --primary: #1db954;
-    --secondary: #262626;
+    --secondary: #333333;
     --muted: #a3a3a3;
   }
 }
@@ -36,6 +38,7 @@
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
+  --color-button-bg: var(--button-bg);
 
   --font-sans: var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
@@ -60,5 +63,29 @@
 
   .list-row {
     @apply flex items-center py-1.5 px-2.5 rounded-md text-sm text-foreground hover:bg-secondary;
+  }
+
+  .toggle-button {
+    @apply inline-flex h-9 items-center justify-center rounded-lg border border-border bg-button-bg px-3 text-sm font-medium text-foreground transition cursor-pointer hover:bg-secondary data-selected:border-primary data-selected:bg-primary data-selected:text-white;
+  }
+
+  .date-input-group {
+    @apply flex h-9 w-fit gap-2 items-center rounded-lg border border-border bg-button-bg px-3 text-sm text-foreground;
+  }
+
+  .date-segment {
+    @apply rounded px-0.5 tabular-nums outline-none focus:bg-primary focus:text-white data-placeholder:text-muted;
+  }
+
+  .icon-btn {
+    @apply rounded p-1 text-muted transition cursor-pointer hover:bg-secondary hover:text-foreground;
+  }
+
+  .calendar-popover {
+    @apply rounded-lg border border-border bg-card p-3 shadow-lg;
+  }
+
+  .calendar-cell {
+    @apply flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-sm outline-none hover:bg-secondary data-outside-month:text-muted data-outside-month:opacity-40 data-selected:rounded-none data-selected:bg-primary/25 data-selection-start:rounded-l-full data-selection-start:bg-primary data-selection-start:text-white data-selection-end:rounded-r-full data-selection-end:bg-primary data-selection-end:text-white;
   }
 }
